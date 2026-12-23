@@ -2,7 +2,7 @@
 
 **The developer-first SDK & MCP platform for multi-platform ad management.**
 
-Ship ads like you ship code. One unified SDK and MCP server across **43 ad platforms** (16 with direct SDK & stdio MCP routing: **Google Ads, Meta, LinkedIn, Microsoft Ads, Reddit, TikTok, X, Pinterest, Snapchat, Spotify, Amazon Ads, Amazon DSP, The Trade Desk, OpenAI Ads, DV360, StackAdapt**).
+Ship ads like you ship code. One unified SDK and MCP server across **30+ ad platforms** (16 with direct SDK & stdio MCP routing: **Google Ads, Meta, LinkedIn, Microsoft Ads, Reddit, TikTok, X, Pinterest, Snapchat, Spotify, Amazon Ads, Amazon DSP, The Trade Desk, OpenAI Ads, DV360, StackAdapt**).
 
 ## 📚 Documentation
 
@@ -100,7 +100,7 @@ perf = client.analytics.get_performance(platform="google", date_range="LAST_7_DA
 
 ## ✨ Features
 
-- **43 Ad Platforms**: 16 platforms in direct SDK & stdio MCP routing (`google`, `meta`, `linkedin`, `microsoft`, `reddit`, `tiktok`, `x`, `pinterest`, `snapchat`, `spotify`, `amazon`, `amazon-dsp`, `trade-desk`, `openai`, `dv360`, `stackadapt`) + 43 total platforms via hosted HTTP MCP (`https://mcp.synterai.com/mcp`)
+- **30+ Ad Platforms**: 16 platforms in direct SDK & stdio MCP routing (`google`, `meta`, `linkedin`, `microsoft`, `reddit`, `tiktok`, `x`, `pinterest`, `snapchat`, `spotify`, `amazon`, `amazon-dsp`, `trade-desk`, `openai`, `dv360`, `stackadapt`) + 30+ total platforms via hosted HTTP MCP (`https://mcp.synterai.com/mcp`)
 - **Typed methods**: Fully-typed campaign (`list`, `pause`, `updateBudget`, `createSearch`, `createDisplay`, `createPmax`), keyword, conversion, creative, and audience tools
 - **Escape hatch**: `execute(scriptName, args, platform?)` reaches any of the 155+ backend scripts
 - **Same surface everywhere**: TypeScript, Python, Rust, Java, and Go
