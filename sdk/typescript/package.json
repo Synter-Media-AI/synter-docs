@@ -1,0 +1,68 @@
+{
+  "name": "@synterai/sdk-js",
+  "version": "0.2.2",
+  "description": "Official Synter TypeScript SDK for the Synter advertising API — manage campaigns across Google Ads, Meta, LinkedIn, Reddit, Microsoft, TikTok, and X. @iflow-mcp/* copies are unofficial.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "test": "vitest",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "advertising",
+    "google-ads",
+    "meta-ads",
+    "facebook-ads",
+    "linkedin-ads",
+    "reddit-ads",
+    "microsoft-ads",
+    "tiktok-ads",
+    "twitter-ads",
+    "x-ads",
+    "amazon-dsp",
+    "ai-agent",
+    "claude",
+    "cursor",
+    "amp",
+    "codex",
+    "chatgpt",
+    "windsurf",
+    "campaign-management",
+    "conversion-tracking",
+    "analytics",
+    "ppc"
+  ],
+  "author": "Synter <hello@synterai.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Synter-Media-AI/synter-docs.git",
+    "directory": "sdk/typescript"
+  },
+  "homepage": "https://synterai.com",
+  "bugs": "https://github.com/Synter-Media-AI/synter-docs/issues",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.0",
+    "vitest": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

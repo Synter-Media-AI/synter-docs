@@ -1,0 +1,105 @@
+name: Publish @synterai/sdk-js to npm
+
+# Publishes @synterai/sdk-js to npm via keyless GitHub OIDC Trusted Publishing
+# with SLSA build provenance (zero expiring 90-day npm tokens, and $0 unlimited
+# GitHub Actions minutes on this public repository).
+#
+# One-time npmjs.com setup (https://www.npmjs.com/package/@synterai/sdk-js/access):
+#   Trusted Publisher -> GitHub Actions
+#   Organization or user: Synter-Media-AI
+#   Repository:           synter-docs
+#   Workflow filename:    publish-sdk-js.yml
+#   Environment name:     (leave blank)
+
+on:
+  push:
+    tags:
+      - "sdk-js-v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run npm publish --dry-run without uploading to npm"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: publish-sdk-js
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # Required for keyless npm OIDC Trusted Publishing + SLSA provenance
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Do NOT set registry-url or NODE_AUTH_TOKEN; doing so disables npm's OIDC exchange.
+      # Node 24 bundles npm >= 11.5.1 required for npm OIDC Trusted Publishing.
+      - name: Set up Node.js 24
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Verify npm supports OIDC Trusted Publishing
+        run: |
+          npm --version
+          node -e 'const [maj,min,pat]=require("child_process").execSync("npm --version").toString().trim().split(".").map(Number); if(maj<11||(maj===11&&min<5)||(maj===11&&min===5&&pat<1)){console.error("npm >= 11.5.1 required for OIDC Trusted Publishing");process.exit(1);}'
+
+      - name: Install, typecheck, build, and test @synterai/sdk-js
+        working-directory: sdk/typescript
+        run: |
+          npm install --no-package-lock
+          npm run typecheck
+          npm run build
+          npx vitest run
+
+      - name: Verify release tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/sdk-js-v')
+        env:
+          GITHUB_REF_NAME_VALUE: ${{ github.ref_name }}
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME_VALUE#sdk-js-v}"
+          PKG_VERSION="$(node -p "require('./sdk/typescript/package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME_VALUE} does not match sdk/typescript/package.json version ${PKG_VERSION}."
+            exit 1
+          fi
+          echo "Verified tag ${GITHUB_REF_NAME_VALUE} matches @synterai/sdk-js@${PKG_VERSION}."
+
+      - name: Publish @synterai/sdk-js via keyless GitHub OIDC + SLSA provenance
+        working-directory: sdk/typescript
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          PKG="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "${DRY_RUN:-false}" = "true" ]; then
+            echo "Dry-run enabled; verifying tarball and preflight for ${PKG}@${VERSION}..."
+            npm publish --access public --dry-run
+            exit 0
+          fi
+          if npm view "${PKG}@${VERSION}" version >/dev/null 2>&1; then
+            echo "${PKG}@${VERSION} is already live on npm; skipping publish."
+            exit 0
+          fi
+          echo "Publishing ${PKG}@${VERSION} to npm via keyless GitHub OIDC with SLSA provenance..."
+          npm publish --access public --provenance
+          for _ in $(seq 1 36); do
+            if npm view "${PKG}@${VERSION}" version >/dev/null 2>&1; then
+              echo "${PKG}@${VERSION} verified live on npm."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::${PKG}@${VERSION} not visible on npm after publish."
+          exit 1
