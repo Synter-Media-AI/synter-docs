@@ -17,7 +17,7 @@ on:
       use_daytona_runner:
         description: "Run on ephemeral Daytona self-hosted runner instead of ubuntu-latest"
         type: boolean
-        default: true
+        default: false
 
 permissions: {}
 
