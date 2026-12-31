@@ -20,7 +20,7 @@ Full documentation references: [docs.synterai.com/sdk](https://docs.synterai.com
 
 ## 🚀 Quick Install
 
-Every SDK talks to the same live, production endpoint that powers Synter's MCP server (`https://mcp.synterai.com/mcp` and `@synterai/mcp-server` v1.4.6) and CLI: `POST https://synterai.com/api/v1/tools/run`. Get an API key at [synterai.com/developer](https://synterai.com/developer) (keys look like `syn_` followed by 32 base64url characters).
+Every SDK talks to the same live, production endpoint that powers Synter's MCP server (`https://mcp.synterai.com`, `@synterai/mcp-server` (npm), and `synter-ads-mcp` (PyPI `uvx`)) and CLI: `POST https://synterai.com/api/v1/tools/run`. Get an API key at [synterai.com/developer](https://synterai.com/developer) (keys look like `syn_` followed by 32 base64url characters).
 
 The endpoint accepts the key under any one of three equivalent headers — `Authorization: Bearer syn_...`, `X-Synter-Key: syn_...`, or `X-API-Key: syn_...`. The SDKs send `Authorization: Bearer`; use whichever your own client makes easiest.
 
@@ -100,7 +100,7 @@ perf = client.analytics.get_performance(platform="google", date_range="LAST_7_DA
 
 ## ✨ Features
 
-- **30+ Ad Platforms**: 16 platforms in direct SDK & stdio MCP routing (`google`, `meta`, `linkedin`, `microsoft`, `reddit`, `tiktok`, `x`, `pinterest`, `snapchat`, `spotify`, `amazon`, `amazon-dsp`, `trade-desk`, `openai`, `dv360`, `stackadapt`) + 30+ total platforms via hosted HTTP MCP (`https://mcp.synterai.com/mcp`)
+- **30+ Ad Platforms**: 16 platforms in direct SDK & stdio MCP routing (`google`, `meta`, `linkedin`, `microsoft`, `reddit`, `tiktok`, `x`, `pinterest`, `snapchat`, `spotify`, `amazon`, `amazon-dsp`, `trade-desk`, `openai`, `dv360`, `stackadapt`) + 30+ total platforms via hosted HTTP MCP (`https://mcp.synterai.com`)
 - **Typed methods**: Fully-typed campaign (`list`, `pause`, `updateBudget`, `createSearch`, `createDisplay`, `createPmax`), keyword, conversion, creative, and audience tools
 - **Escape hatch**: `execute(scriptName, args, platform?)` reaches any of the 155+ backend scripts
 - **Same surface everywhere**: TypeScript, Python, Rust, Java, and Go
